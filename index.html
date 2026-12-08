@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arène Polygone — survie en 3D</title>
+  <meta name="description" content="Jeu de survie en 3D low poly dans le navigateur : affronte des vagues d'ennemis, choisis tes améliorations et bats ton record.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔷</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div class="hud-left">
+      <div class="hp"><div id="hpFill" class="fill"></div><span id="hpText"></span></div>
+      <div id="dash" class="dash"><div id="dashFill" class="fill"></div><span>Esquive (Espace)</span></div>
+      <div id="upgradesTaken" class="taken"></div>
+    </div>
+    <div class="hud-center">
+      <div id="wave" class="wave"></div>
+      <div id="left" class="left"></div>
+      <div id="bossBar" class="boss hidden"><span>Colosse</span><div class="bar"><div id="bossFill" class="fill"></div></div></div>
+    </div>
+    <div class="hud-right">
+      <div><span>Score</span><b id="score">0</b></div>
+      <div><span>Vaincus</span><b id="kills">0</b></div>
+    </div>
+    <div id="message" class="message"></div>
+  </div>
+
+  <!-- Menu -->
+  <div id="menu" class="overlay">
+    <div class="panel">
+      <div class="logo">🔷</div>
+      <h1>Arène Polygone</h1>
+      <p class="tag">Survis aux vagues, deviens plus fort, bats ton record.</p>
+      <button id="play" class="btn big">Jouer</button>
+      <p id="bestMenu" class="muted"></p>
+      <div class="controls">
+        <div><kbd>Z</kbd><kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd> ou flèches <span>se déplacer</span></div>
+        <div><kbd>Souris</kbd> <span>viser</span></div>
+        <div><kbd>Clic</kbd> maintenu <span>tirer</span></div>
+        <div><kbd>Espace</kbd> <span>esquive</span></div>
+        <div><kbd>Échap</kbd> <span>pause</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Choix d'amélioration -->
+  <div id="upgrade" class="overlay hidden">
+    <div class="panel wide">
+      <h2 id="upTitle"></h2>
+      <p class="muted">Choisis une amélioration (touches 1, 2 ou 3)</p>
+      <div id="choices" class="choices"></div>
+    </div>
+  </div>
+
+  <!-- Pause -->
+  <div id="pause" class="overlay hidden">
+    <div class="panel">
+      <h2>Pause</h2>
+      <button id="resume" class="btn big">Reprendre</button>
+      <button id="quit" class="btn ghost">Quitter la partie</button>
+    </div>
+  </div>
+
+  <!-- Fin de partie -->
+  <div id="over" class="overlay hidden">
+    <div class="panel">
+      <h2>Partie terminée</h2>
+      <p id="newRecord" class="record hidden">🏆 Nouveau record !</p>
+      <div id="overStats" class="stats"></div>
+      <button id="again" class="btn big">Rejouer</button>
+      <button id="toMenu" class="btn ghost">Menu</button>
+    </div>
+  </div>
+
+  <script src="js/engine.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
